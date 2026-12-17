@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: check.sh against a mock hook
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell lint
+        run: shellcheck -S warning check.sh test/test.sh
+      - name: Verdict and exit code tests
+        run: test/test.sh
